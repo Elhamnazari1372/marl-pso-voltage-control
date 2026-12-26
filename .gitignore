@@ -112,3 +112,14 @@ venv/
 tensorboard/
 model_save/
 data/
+# trained models and test records
+trial/
+*.pickle
+
+# Local notes and development artifacts
+/task.md
+.vscode/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

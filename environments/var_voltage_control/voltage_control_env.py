@@ -210,6 +210,17 @@ class VoltageControl(MultiAgentEnv):
 
         return reward, terminated, info
 
+    def evaluate_line_loss(self, actions):
+        """return the total line loss (MW) for the given actions without changing the power grid
+        """
+        powergrid = self.powergrid
+        self.powergrid = copy.deepcopy(powergrid)
+        try:
+            solvable = self._take_action(actions)
+            return np.sum(self.powergrid.res_line["pl_mw"]) if solvable else np.inf
+        finally:
+            self.powergrid = powergrid
+
     def get_state(self):
         """return the global state for the power system
            the default state: voltage, active power of generators, bus state, load active power, load reactive power

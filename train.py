@@ -67,12 +67,13 @@ alg_config_dict["action_dim"] = env.get_total_actions()
 args = convert(alg_config_dict)
 
 # define the save path
-if argv.save_path[-1] is "/":
+if argv.save_path[-1] == "/":
     save_path = argv.save_path
 else:
     save_path = argv.save_path+"/"
 
 # create the save folders
+os.makedirs(save_path, exist_ok=True)
 if "model_save" not in os.listdir(save_path):
     os.mkdir(save_path + "model_save")
 if "tensorboard" not in os.listdir(save_path):
