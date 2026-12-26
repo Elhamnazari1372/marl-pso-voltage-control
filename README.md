@@ -8,10 +8,6 @@ This repository is a modified copy of [MAPDN](https://github.com/Future-Power-Ne
 
 Each PV inverter is an agent that controls its reactive power to keep the bus voltages between 0.95 and 1.05 p.u. and reduce the power loss. The policies are trained as in MAPDN. During testing, the MARL action is used as the initial position of one PSO particle (the others are random), and PSO searches for the joint action with the lowest total line loss. PSO is not used in training.
 
-![Power loss on the 33-bus network](img/case33_l1_power_loss.png)
-
-Power loss on the 33-bus network with the L1 barrier (mean and range over the power lines).
-
 ## Installation
 
 ```bash
